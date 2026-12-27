@@ -249,8 +249,6 @@ function hit(X,Y,user){const a=ARM[arm],rad=a.r*Math.max(W*.62,H*.72);let n=0;bi
 function critLabel(){const c=document.createElement("canvas"),g=c.getContext("2d");c.width=420;c.height=110;g.font=`64px ${getComputedStyle(document.documentElement).getPropertyValue("--disp")}`;g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=16;g.strokeStyle="#4a1c08";g.strokeText(CRIT,210,55);g.fillStyle="#ffe07a";g.fillText(CRIT,210,55);return c}
 function draw(dt){
   x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const sx=still?0:R(-1,1)*shake*14,sy=still?0:R(-1,1)*shake*14;x.translate(sx,sy);
-  // 햇살
-  x.save();x.globalAlpha=.16;x.fillStyle="#fff3c4";x.beginPath();for(let i=0;i<14;i++){const a=i/14*6.283+now*.03;x.moveTo(W/2,hz);x.arc(W/2,hz,W+H,a,a+.2)}x.fill();x.restore();
   if(ok(F)){const s=Math.max((W+40)/1920,(H-hz+30)/(980*.71)),w=1920*s,h=980*s;x.drawImage(F,W/2-w/2,hz-h*.29,w,h)}
   mob.sort((a,b)=>a.p-b.p);
   for(const m of mob){const I=M[m.k];if(!ok(I))continue;

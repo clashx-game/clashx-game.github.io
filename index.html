@@ -173,7 +173,7 @@ header{padding:8px 14px;gap:8px}#snd{padding:0 8px}#snd span{display:none}header
 <a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 무료로 받기</span></a></div>
 <div class="qr"><img src="a/qr.png" alt="QR" width="176" height="176" loading="lazy"><span data-t="qr">휴대전화 카메라로 찍으면 바로 열려요</span></div></div></section>
 </main>
-<footer><div class="wrap"><span>ClashX 클래시 엑스</span><a href="mailto:chitakanuu@gmail.com">chitakanuu@gmail.com</a><a href="https://sites.google.com/view/clashxprivacypolicy/home" data-t="pp">개인정보처리방침</a></div></footer>
+<footer><div class="wrap"><span>ClashX 클래시 엑스</span><a href="mailto:chitakanuu@gmail.com">chitakanuu@gmail.com</a><a href="privacy-ko.html" data-t="pp">개인정보처리방침</a></div></footer>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -196,7 +196,7 @@ nh:"全新開放",n1:"蘋果園開張！把蘋果疊成高塔",n1p:"用木槌敲
 eh:"換你來橫掃了",ep:"單手就夠了。進度會留在 Google Play 遊戲，隨時都能接著戰鬥。",qr:"用手機相機掃描即可開啟",pp:"隱私權政策"}};
 T.ko={title:document.title,arms:"무기"};$$("[data-t]").forEach(e=>T.ko[e.dataset.t]=e.textContent);
 let CRIT="치명타!";const CR={ko:"치명타!",en:"CRITICAL!",ja:"会心の一撃！","zh-Hant":"爆擊！"};
-function lang(l){if(!T[l])l="en";document.documentElement.lang=l;document.title=T[l].title;$$("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);$("[data-a]").setAttribute("aria-label",T[l].arms);$("#lang").value=l;CRIT=CR[l];critImg=null}
+function lang(l){if(!T[l])l="en";document.documentElement.lang=l;document.title=T[l].title;$$("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);$("[data-a]").setAttribute("aria-label",T[l].arms);$("#lang").value=l;$("[data-t=pp]").href=`privacy-${l=="ko"?"ko":"en"}.html`;CRIT=CR[l];critImg=null}
 let critImg=null;
 {let l;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("cx_lang")}catch(_){}
 if(!l){const n=(navigator.language||"ko").toLowerCase();l=n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":n.startsWith("zh")?"zh-Hant":"en"}lang(l)}

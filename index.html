@@ -3,215 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClashX · 클래쉬 엑스 — Idle Winter Survival</title>
-<meta name="description" content="눈보라 속 마을을 지키고, 키우고, 사계절을 건너는 방치형 생존 디펜스 게임 ClashX.">
-<meta property="og:title" content="ClashX · 클래쉬 엑스">
-<meta property="og:description" content="눈보라 속 마을을 지키고 키우는 방치형 생존 디펜스">
-<meta property="og:image" content="https://clashx-game.github.io/img/winter.jpg">
+<title>ClashX 클래쉬 엑스: 광고 속 그 게임, 진짜로 만들었다</title>
+<meta name="description" content="몬스터 떼를 한 방에 쓸고, 밀을 베어 하늘까지 쌓고, 팔아서 무기를 키우는 게임. 안드로이드에서 무료로 플레이하세요.">
+<link rel="canonical" href="https://clashx-game.github.io/">
+<meta property="og:title" content="ClashX: 광고 속 그 게임, 진짜로 만들었다">
+<meta property="og:description" content="몰려오면 쓸어버리고, 농사짓고, 팔아서, 무기를 키운다.">
+<meta property="og:image" content="https://clashx-game.github.io/a/og.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta property="og:url" content="https://clashx-game.github.io/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0d1b2a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E❄️%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Lilita+One&display=swap" rel="stylesheet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2a8f">
+<link rel="icon" type="image/png" href="a/fav.png"><link rel="apple-touch-icon" href="a/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"ClashX","alternateName":"클래쉬 엑스","operatingSystem":"Android","applicationCategory":"GameApplication","genre":["Arcade","Tower defense"],"image":"https://clashx-game.github.io/a/og.jpg","url":"https://clashx-game.github.io/","installUrl":"https://play.google.com/store/apps/details?id=com.clashx.winter.survival","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="a/bhs.woff2" crossorigin>
 <style>
-:root{
-  --ink:#0d1b2a; --ink2:#14283d; --ice:#bfe6ff; --frost:#e9f6ff; --gold:#ffc94a; --ember:#ff7a3d;
-  --card:rgba(255,255,255,.06); --line:rgba(191,230,255,.18);
-}
+@font-face{font-family:"Black Han Sans";src:url(a/bhs.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lilita One";src:url(a/lil.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(a/dela.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"GA";src:url(a/ga5.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"GA";src:url(a/ga7.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GAL";src:url(a/ga5l.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"GAL";src:url(a/ga7l.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--dusk:#3b2a8f;--coral:#ff7d6e;--gold:#ffc93c;--snow:#eceeff;--ink:#0d0f3a;--wood:#74431f;--wood-d:#4a2810;
+--disp:"Lilita One","Black Han Sans",sans-serif;--body:"GAL","GA","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+:lang(ja){--disp:"Lilita One","Dela Gothic One",sans-serif;--body:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+:lang(zh-Hant){--disp:"Lilita One","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--body:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--frost);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;overflow-x:hidden;word-break:keep-all}
-@supports (overflow:clip){html,body{overflow-x:clip}}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+:lang(ja) body,:lang(zh-Hant) body{word-break:normal}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+:lang(zh-Hant) :is(h1,h2,h3,.d){font-weight:900}
+p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 a{color:inherit}
-.display{font-family:"Lilita One","Jua",system-ui,sans-serif;letter-spacing:.5px}
-.ko .display{font-family:"Jua","Lilita One",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
 
-/* ── hero ── */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;
-  background:url(img/winter.jpg) center/cover no-repeat;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(13,27,42,.15) 0%,rgba(13,27,42,.25) 40%,rgba(13,27,42,.92) 82%,var(--ink) 100%)}
-#snow{position:absolute;inset:0;z-index:0;pointer-events:none;display:block;width:100%;height:100%}
-.hero-in{position:relative;z-index:1;padding:0 20px 11vh;max-width:760px}
-.badge{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(13,27,42,.55);border:1px solid var(--line);font-size:14px;backdrop-filter:blur(6px)}
-.badge i{width:8px;height:8px;border-radius:50%;background:#5dff9b;box-shadow:0 0 10px #5dff9b}
-h1{margin:18px 0 4px;font-size:clamp(56px,11vw,112px);line-height:1;color:#fff;
-  text-shadow:0 4px 0 #1f4e79,0 8px 0 #12324f,0 14px 30px rgba(0,0,0,.55)}
-h1 .x{color:var(--gold);text-shadow:0 4px 0 #b4561d,0 8px 0 #7a3510,0 14px 30px rgba(0,0,0,.55)}
-.sub{font-size:clamp(17px,2.4vw,21px);opacity:.95;margin:6px 0 0}
-.tag{font-size:15px;opacity:.75;margin:2px 0 0;letter-spacing:.3px}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.play{display:inline-flex;align-items:center;gap:12px;padding:13px 24px 13px 18px;border-radius:16px;text-decoration:none;
-  background:linear-gradient(180deg,#ffd768,#ffb52e);color:#3a1d00;font-weight:700;font-size:18px;
-  box-shadow:0 5px 0 #b86d0a,0 12px 26px rgba(255,170,40,.35);transition:transform .15s,box-shadow .15s}
-.play:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b86d0a,0 16px 30px rgba(255,170,40,.45)}
-.play:active{transform:translateY(3px);box-shadow:0 2px 0 #b86d0a}
-.play svg{width:26px;height:26px}
-.play small{display:block;font-size:11px;font-weight:400;opacity:.8;line-height:1.1}
-.ghost{display:inline-flex;align-items:center;padding:13px 22px;border-radius:16px;border:1.5px solid var(--line);text-decoration:none;font-weight:700;background:rgba(13,27,42,.4);backdrop-filter:blur(6px)}
-.ghost:hover{border-color:var(--ice)}
-.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
-.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}
-@keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,36px);transition:background .25s}
+header img{height:46px;width:auto;display:block}
+header.on{background:rgba(29,20,84,.94)}
+header select{margin-left:auto;font:700 14px var(--body);color:#fff;background:rgba(13,15,58,.55);border:2px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 10px;min-height:44px}
+header select option{color:#000}
+#snd{margin-left:auto;height:44px;min-width:44px;padding:0 14px 0 10px;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font:700 14px var(--body);background:rgba(13,15,58,.55);border:2px solid rgba(255,255,255,.35);border-radius:10px}#snd svg{width:24px;height:24px}#snd[aria-pressed=true] .no,#snd[aria-pressed=false] .on,#snd[aria-pressed=true] span{display:none}#snd[aria-pressed=true]{padding:0 8px;background:var(--gold);border-color:#a85a0c;color:#43210a}#snd+select{margin-left:0}
+header .get{display:none;padding:9px 16px;font-size:15px;min-height:44px}
+header.on .get{display:inline-flex}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-family:var(--disp);color:#43210a;background:linear-gradient(#ffe48a,#ffbd2e);border-radius:14px;box-shadow:0 5px 0 #a85a0c;padding:16px 26px;font-size:21px;line-height:1.1}
+:lang(zh-Hant) .get{font-weight:900}
+.get:active{transform:translateY(4px);box-shadow:0 1px 0 #a85a0c}
+.get svg{width:1.1em;height:1.1em;flex:none}
 
-/* ── sections ── */
-section{padding:88px 20px;max-width:1120px;margin:0 auto}
-.eyebrow{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-align:center}
-h2{font-size:clamp(32px,5vw,48px);margin:6px 0 10px;text-align:center;color:#fff}
-.lead{text-align:center;max-width:620px;margin:0 auto 44px;opacity:.82}
+/* 첫 화면: 직접 때려 보는 전장 */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:linear-gradient(#2b1d7e 0,#7a3fb4 22%,#ff7d6e 40%,#ffc48a 52%);color:#fff;user-select:none;-webkit-user-select:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.say{position:absolute;z-index:2;left:max(20px,calc(50vw - 600px));top:clamp(84px,13vh,140px);width:min(640px,100% - 40px);pointer-events:none;text-shadow:0 3px 0 rgba(25,12,84,.75),0 0 26px rgba(25,12,84,.55)}
+.say h1{font-size:clamp(42px,6.2vw,84px);letter-spacing:-.01em;white-space:pre-line}
+:lang(en) .say h1{font-size:clamp(36px,4.6vw,64px)}:lang(ja) .say h1{font-size:clamp(34px,4vw,56px)}:lang(zh-Hant) .say h1{font-size:clamp(36px,4.4vw,62px)}
+.say p{max-width:27em;margin-top:14px;font-size:clamp(16px,1.6vw,20px);font-weight:700}
+.say .get{margin-top:22px;pointer-events:auto;text-shadow:none}
+.arms{position:absolute;z-index:3;right:max(20px,calc(50vw - 600px));bottom:26px;display:flex;gap:10px}
+.arms button{min-width:76px;min-height:52px;padding:9px 16px;font-family:var(--disp);font-size:19px;color:#ffe9c4;background:repeating-linear-gradient(178deg,#80491f 0 11px,#74431f 11px 13px,#7b471f 13px 24px);border:3px solid var(--wood-d);border-radius:10px;box-shadow:0 4px 0 #2f1707}
+.arms button[aria-pressed=true]{color:#43210a;background:linear-gradient(#ffe48a,#ffbd2e);border-color:#a85a0c;transform:translateY(-6px)}
+.tip{position:absolute;z-index:3;left:max(20px,calc(50vw - 600px));bottom:36px;font-family:var(--disp);font-size:20px;color:var(--ink);pointer-events:none;transition:opacity .4s}
+.tip.off{opacity:0}
+.kills{position:absolute;z-index:2;right:max(20px,calc(50vw - 600px));top:96px;text-align:right;pointer-events:none;font-family:var(--disp);color:var(--gold);-webkit-text-stroke:6px #4a1c08;paint-order:stroke fill;line-height:1;opacity:0;transition:opacity .3s}
+.kills.on{opacity:1}.kills b{display:block;font-weight:400;font-size:clamp(48px,6vw,78px)}.kills span{font-size:20px;color:#fff}
 
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
-.feat:hover{transform:translateY(-4px);border-color:rgba(255,201,74,.5)}
-.feat .ic{font-size:34px;width:60px;height:60px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(160deg,#1f4e79,#12324f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.feat h3{margin:16px 0 6px;font-size:21px;color:#fff}
-.feat p{margin:0;opacity:.78;font-size:15px}
+/* 게임 한 바퀴: 문장이 곧 단추 */
+.loop{padding:clamp(70px,10vw,130px) 0 clamp(80px,11vw,140px)}
+.loop .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(36px,7vw,100px);align-items:center}
+.line{display:block;width:100%;text-align:left;font-family:var(--disp);font-size:clamp(34px,5.4vw,70px);line-height:1.16;color:#a9acd8;padding:6px 0;transition:color .2s}
+:lang(zh-Hant) .line{font-weight:900}
+.line:hover{color:#6c6fb0}.line[aria-expanded=true]{color:var(--dusk)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.more>p{overflow:hidden;max-width:32em;visibility:hidden}
+.line[aria-expanded=true]+.more{grid-template-rows:1fr}.line[aria-expanded=true]+.more>p{visibility:visible;padding-bottom:16px}
+.board{position:relative;padding:14px;background:repeating-linear-gradient(2deg,#8a5025 0 26px,#7c4720 26px 29px,#84491f 29px 58px);border:4px solid var(--wood-d);border-radius:22px;box-shadow:0 10px 0 #371b08;rotate:1.6deg}
+.board video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#222}
 
-/* seasons */
-.seasons{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.season{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:#000;border:1px solid var(--line);cursor:default}
-.season img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.season:hover img{transform:scale(1.07)}
-.season::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
-.season .lab{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
-.season .lab b{display:block;font-size:22px;color:#fff}
-.season .lab span{font-size:13px;opacity:.85}
-.season .soon{position:absolute;top:12px;right:12px;z-index:1;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(13,27,42,.75);border:1px solid var(--line)}
-.season.locked img{filter:saturate(.55) brightness(.75)}
-.s-winter{--c:#8fd3ff}.s-spring{--c:#9dff8a}.s-summer{--c:#ffd35c}.s-autumn{--c:#ff9a4d}.s-deep{--c:#b7a6ff}
-.season .lab b{color:var(--c)}
+/* 계절 */
+.seasons{background:#201560;color:#fff;padding:clamp(70px,9vw,120px) 0 0}
+.seasons h2,.news h2{font-size:clamp(34px,4.6vw,60px)}
+.seasons .wrap p{margin-top:12px;max-width:36em;color:#cfcaf5}
+.strip{display:flex;height:min(76vh,680px);margin-top:44px}
+.strip button{position:relative;flex:1 1 0;min-width:0;overflow:hidden;text-align:left;transition:flex-grow .45s cubic-bezier(.3,.8,.3,1);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.strip button[aria-expanded=true]{flex-grow:4.2}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(.72);transition:filter .3s}
+.strip button:hover img,.strip button[aria-expanded=true] img{filter:none}
+.strip span{position:absolute;left:0;right:0;bottom:0;padding:90px 22px 24px;background:linear-gradient(transparent,rgba(14,8,56,.88))}
+.strip b{display:block;font:400 clamp(24px,2.6vw,38px)/1.15 var(--disp)}
+:lang(zh-Hant) .strip b{font-weight:900}
+.strip i{display:block;font-style:normal;width:min(430px,60vw);margin-top:6px;opacity:0;height:0;transition:opacity .3s .15s}
+.strip button[aria-expanded=true] i{opacity:1;height:auto}
 
-/* big shot */
-.shot{margin:0 auto;max-width:1120px;padding:0 20px}
-.shot figure{margin:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative}
-.shot img{display:block;width:100%}
-.shot figcaption{position:absolute;left:20px;bottom:18px;padding:8px 14px;border-radius:12px;background:rgba(13,27,42,.7);font-size:14px;backdrop-filter:blur(6px)}
+/* 새로 열린 곳 */
+.news{padding:clamp(80px,10vw,140px) 0}
+.news .g{display:grid;grid-template-columns:1.62fr 1fr;gap:40px 32px;margin-top:40px}
+.news article:first-child{grid-row:span 2}
+.news img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.news article:first-child img{aspect-ratio:4/3}
+.news h3{font-size:clamp(21px,2vw,27px);margin-top:16px}.news article:first-child h3{font-size:clamp(25px,2.8vw,38px)}
+.news p{margin-top:8px;color:#3d3f74;max-width:36em}
 
-/* final */
-.final{text-align:center;padding:96px 20px 70px;background:radial-gradient(800px 360px at 50% 0%,rgba(255,201,74,.14),transparent 70%)}
-.final h2{margin-bottom:22px}
-footer{border-top:1px solid var(--line);padding:30px 20px 40px;text-align:center;font-size:14px;opacity:.72}
-footer a{color:var(--ice)}
-.lang{position:fixed;top:16px;right:16px;z-index:10;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(13,27,42,.6);backdrop-filter:blur(8px)}
-.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:13px;font-weight:700;opacity:.6}
-.lang button.on{opacity:1;background:rgba(191,230,255,.16)}
+.end{background:#3b2a8f url(a/og.jpg) center 30%/cover;position:relative;color:#fff}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,21,96,.96) 20%,rgba(32,21,96,.72) 60%,rgba(32,21,96,.35))}
+.end .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:40px;padding:clamp(80px,10vw,140px) 0}
+.end h2{font-size:clamp(38px,5.6vw,76px)}.end p{margin:16px 0 28px;max-width:32em}
+.qr{flex:none;width:176px;text-align:center;font-weight:700;font-size:15px;line-height:1.4}.qr img{width:100%;border-radius:12px;display:block;margin-bottom:10px}
+footer{background:#130c42;color:#bdb8e6;padding:30px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{padding:8px 0}footer span{margin-right:auto}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-
-[data-en]{}
-.en [data-ko-only],.ko [data-en-only]{display:none}
-
-@media (max-width:900px){.seasons{grid-template-columns:repeat(3,1fr)}.season:nth-child(4),.season:nth-child(5){grid-column:span 1}}
-@media (max-width:560px){.seasons{grid-template-columns:repeat(2,1fr)}.season:last-child{grid-column:span 2;aspect-ratio:16/10}section{padding:64px 18px}}
-/* 폰: 스크롤 중 다시 그리기가 무거운 흐림 효과 끄기 */
-@media (hover:none),(max-width:900px){.badge,.ghost,.lang,.shot figcaption{backdrop-filter:none;-webkit-backdrop-filter:none}.lang{background:rgba(13,27,42,.88)}.badge,.ghost{background:rgba(13,27,42,.7)}.feat,.season img{transition:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#snow{display:none}}
+@media (max-width:900px){
+.loop .wrap{grid-template-columns:1fr;gap:34px}.board{order:-1;width:min(290px,78vw);margin-inline:auto}
+.strip{flex-direction:column;height:auto}.strip button{flex:none;height:92px;transition:height .4s}.strip button[aria-expanded=true]{height:380px}.strip span{padding:50px 20px 16px}.strip i{width:auto}
+.news .g{grid-template-columns:1fr}.news article:first-child img{aspect-ratio:16/9}.qr{display:none}
+}
+@media (max-width:640px){
+header{padding:8px 14px;gap:8px}#snd{padding:0 8px}#snd span{display:none}header img{height:38px}
+.say{top:72px}.say h1{font-size:clamp(40px,12.4vw,58px)}:lang(en) .say h1{font-size:8.6vw}:lang(ja) .say h1{font-size:9.2vw}:lang(zh-Hant) .say h1{font-size:9.8vw}.say p{margin-top:8px;font-size:16px}.say .get{margin-top:14px;padding:13px 20px;font-size:18px}
+.arms{left:14px;right:14px;bottom:16px;gap:8px}.arms button{flex:1;min-width:0;padding:8px 4px;font-size:17px}
+.tip{bottom:86px;left:16px;font-size:17px}.kills{top:auto;bottom:118px;left:16px;right:auto;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body class="ko">
+<body>
+<header id="top"><a href="#main" aria-label="ClashX"><img src="a/logo.webp" alt="ClashX" width="760" height="276"></a>
+<button id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="no" d="M16.5 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-t="snd">소리 켜기</span></button>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-Hant">繁體中文</option></select>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival" data-t="get2">받기</a></header>
 
-<div class="lang" role="group" aria-label="Language">
-  <button data-l="ko" class="on">한국어</button><button data-l="en">EN</button>
-</div>
-
-<header class="hero">
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <div class="hero-in">
-    <span class="badge"><i></i><span data-t="badge">Google Play에서 무료로 플레이</span></span>
-    <h1 class="display">Clash<span class="x">X</span></h1>
-    <p class="sub" data-t="sub">눈보라 속 마을을 지키고, 키우고, 사계절을 건너라</p>
-    <p class="tag">클래쉬 엑스 · Idle Winter Survival</p>
-    <div class="cta">
-      <a class="play" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3a1d00" d="M4 2.6v18.8c0 .5.5.8.9.6l10.8-10.1L4.9 2c-.4-.2-.9.1-.9.6zm13.1 7.1L6.6 1.6l9.1 8.5 1.4-.4zm0 4.6-1.4-.4-9.1 8.5 10.5-8.1zm1.3-3.4-2 1.1 2 1.1 2.5-1.4c.6-.3.6-1.2 0-1.5l-2.5-1.3z"/></svg>
-        <span><small data-t="get">다운로드</small>Google Play</span>
-      </a>
-      <a class="ghost" href="#seasons" data-t="see">계절 둘러보기</a>
-    </div>
-  </div>
-  <a class="scroll" href="#about" aria-label="scroll"></a>
-</header>
-
-<section id="about" class="reveal">
-  <div class="eyebrow" data-t="e1">How to play</div>
-  <h2 class="display" data-t="h1">지키고, 모으고, 키운다</h2>
-  <p class="lead" data-t="l1">한 손으로 움직이며 나무를 베고, 고기를 굽고, 건물을 지어 밤마다 몰려오는 몬스터 무리를 막아 내세요.</p>
-  <div class="feats">
-    <div class="feat"><div class="ic">🛡️</div><h3 data-t="f1h">마을 방어</h3><p data-t="f1p">탑과 경비병을 세우고, 직접 칼을 휘둘러 웨이브를 막아 내세요.</p></div>
-    <div class="feat"><div class="ic">🪓</div><h3 data-t="f2h">모으고 짓기</h3><p data-t="f2p">나무와 고기를 모아 건물을 올리고, 장사로 코인을 벌어 마을을 키웁니다.</p></div>
-    <div class="feat"><div class="ic">⚔️</div><h3 data-t="f3h">무기와 스킬</h3><p data-t="f3p">무기를 강화하고 화려한 스킬로 몰려드는 무리를 한 번에 쓸어버리세요.</p></div>
-    <div class="feat"><div class="ic">👑</div><h3 data-t="f4h">장마다 보스</h3><p data-t="f4p">계절의 끝에는 저마다 다른 공격을 쓰는 거대한 보스가 기다립니다.</p></div>
-  </div>
+<main id="main">
+<section class="hero" aria-label="ClashX">
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="say"><h1 data-t="h1">광고 속 그 게임,
+진짜로 만들었다</h1><p data-t="sub">몰려오는 떼를 한 방에 쓸어버리고, 농사지어 번 금화로 더 센 무기를 드세요.</p>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 무료로 받기</span></a></div>
+<div class="kills" id="kills" aria-hidden="true"><b>0</b><span data-t="streak">연속 처치</span></div>
+<p class="tip" id="tip" data-t="tip">몬스터를 눌러 때려 보세요</p>
+<div class="arms" role="group" aria-label="무기" data-a="arms">
+<button data-w="sword" aria-pressed="false" data-t="sword">칼</button><button data-w="spear" aria-pressed="false" data-t="spear">창</button><button data-w="hammer" aria-pressed="true" data-t="hammer">망치</button><button data-w="gun" aria-pressed="false" data-t="gun">총</button></div>
 </section>
 
-<section id="seasons" class="reveal">
-  <div class="eyebrow" data-t="e2">Seasons</div>
-  <h2 class="display" data-t="h2">사계절을 건너는 모험</h2>
-  <p class="lead" data-t="l2">겨울에서 시작해 봄과 여름을 지나, 계절마다 새로운 땅과 몬스터를 만납니다.</p>
-  <div class="seasons">
-    <div class="season s-winter"><img src="img/winter.jpg" alt="Winter" loading="lazy"><div class="lab"><b data-t="sw">겨울</b><span data-t="swd">모든 것이 시작되는 눈 덮인 마을</span></div></div>
-    <div class="season s-spring"><img src="img/spring.jpg" alt="Spring" loading="lazy"><div class="lab"><b data-t="ss">봄</b><span data-t="ssd">눈이 녹고 새싹 몬스터가 깨어난다</span></div></div>
-    <div class="season s-summer"><img src="img/summer.jpg" alt="Summer" loading="lazy"><div class="lab"><b data-t="su">여름</b><span data-t="sud">뜨거운 해변과 바다의 보스들</span></div></div>
-    <div class="season s-autumn locked"><img src="img/autumn.jpg" alt="Autumn" loading="lazy"><span class="soon" data-t="soon">준비 중</span><div class="lab"><b data-t="sa">가을</b><span data-t="sad">붉게 물든 숲</span></div></div>
-    <div class="season s-deep locked"><img src="img/deepwinter.jpg" alt="Deep Winter" loading="lazy"><span class="soon" data-t="soon">준비 중</span><div class="lab"><b data-t="sd">깊은 겨울</b><span data-t="sdd">시계탑에 잠든 마지막 적</span></div></div>
-  </div>
-</section>
-
-<div class="shot reveal">
-  <figure><img src="img/summer.jpg" alt="ClashX summer village" loading="lazy"><figcaption data-t="cap">여름 마을 · 실제 게임 화면</figcaption></figure>
+<section class="loop"><div class="wrap">
+<div id="lines">
+<button class="line" data-v="fight" aria-expanded="true" data-t="l1">몰려오면 쓸어버리고</button><div class="more"><p data-t="l1p">화면을 가득 메운 몬스터를 회오리와 메테오로 한꺼번에 날려 버립니다. 석궁 탑과 울타리가 마을을 함께 지켜요.</p></div>
+<button class="line" data-v="farm" aria-expanded="false" data-t="l2">농사짓고</button><div class="more"><p data-t="l2p">밀과 사과, 참치까지 등에 하늘 높이 쌓아 나릅니다.</p></div>
+<button class="line" data-v="sell" aria-expanded="false" data-t="l3">팔아서</button><div class="more"><p data-t="l3p">화덕에서 빵을 굽고 줄 선 손님에게 팔아 금화를 모읍니다. 점원을 쓰면 가게가 알아서 돌아가요.</p></div>
+<button class="line" data-v="grow" aria-expanded="false" data-t="l4">무기를 키운다</button><div class="more"><p data-t="l4p">도끼, 칼, 창, 망치, 총. 몬스터마다 약점이 달라서 바꿔 드는 재미가 있습니다.</p></div>
 </div>
+<div class="board"><video id="v" muted playsinline preload="none"  width="480" height="854" aria-label="ClashX"></video></div>
+</div></section>
 
-<div class="final reveal">
-  <h2 class="display" data-t="h3">지금, 눈보라 속으로</h2>
-  <a class="play" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3a1d00" d="M4 2.6v18.8c0 .5.5.8.9.6l10.8-10.1L4.9 2c-.4-.2-.9.1-.9.6zm13.1 7.1L6.6 1.6l9.1 8.5 1.4-.4zm0 4.6-1.4-.4-9.1 8.5 10.5-8.1zm1.3-3.4-2 1.1 2 1.1 2.5-1.4c.6-.3.6-1.2 0-1.5l-2.5-1.3z"/></svg>
-    <span><small data-t="get">다운로드</small>Google Play</span>
-  </a>
-</div>
+<section class="seasons"><div class="wrap"><h2 data-t="sh">겨울에서 시작해, 멈춘 시계탑까지</h2><p data-t="sp">계절마다 땅도 몬스터도 보스도 바뀝니다.</p></div>
+<div class="strip" id="strip">
+<button aria-expanded="true"><img src="a/s-winter.webp" alt="" loading="lazy"><span><b data-t="s1">겨울</b><i data-t="s1p">흰곰과 늑대 떼가 눈 덮인 마을로 몰려옵니다.</i></span></button>
+<button aria-expanded="false"><img src="a/s-spring.webp" alt="" loading="lazy"><span><b data-t="s2">봄</b><i data-t="s2p">눈이 녹은 자리에서 새싹 몬스터가 깨어나고, 꽃사태로 한꺼번에 날립니다.</i></span></button>
+<button aria-expanded="false"><img src="a/s-summer.webp" alt="" loading="lazy"><span><b data-t="s3">여름</b><i data-t="s3p">뜨거운 해변을 집게발이 가득 메웁니다.</i></span></button>
+<button aria-expanded="false"><img src="a/s-autumn.webp" alt="" loading="lazy"><span><b data-t="s4">가을</b><i data-t="s4p">낙엽이 휘몰아치는 붉은 숲에서 싸웁니다.</i></span></button>
+<button aria-expanded="false"><img src="a/s-deep.webp" alt="" loading="lazy"><span><b data-t="s5">시계탑</b><i data-t="s5p">싸울수록 사계절로 모습을 바꾸는 대마왕이 기다립니다.</i></span></button>
+</div></section>
 
-<footer>
-  <div>ClashX · 클래쉬 엑스</div>
-  <div><span data-t="contact">문의 · Contact</span>: <a href="mailto:dhoguider@gmail.com">dhoguider@gmail.com</a></div>
-</footer>
+<section class="news"><div class="wrap"><h2 data-t="nh">새로 열린 곳</h2><div class="g">
+<article><img src="a/orchard.webp" alt="" loading="lazy" width="1200" height="675"><h3 data-t="n1">사과밭이 열렸어요! 탑처럼 쌓아 나르세요</h3><p data-t="n1p">나무망치로 사과를 톡 털어 등에 하늘까지 쌓고, 구워서 손님에게 파세요. 집 동쪽에는 꽃길과 양 우리, 호박밭도 생겼습니다.</p></article>
+<article><img src="a/sea.webp" alt="" loading="lazy" width="1200" height="675"><h3 data-t="n2">바다에서 참치를 산더미로 잡아 보세요</h3></article>
+<article><img src="a/clock.webp" alt="" loading="lazy" width="1200" height="675"><h3 data-t="n3">멈춘 시계탑의 대마왕에게 도전하세요</h3></article>
+</div></div></section>
+
+<section class="end"><div class="wrap"><div><h2 data-t="eh">이제 직접 쓸어버릴 차례</h2><p data-t="ep">한 손으로 조작하고, 진행 상황은 Google Play 게임즈에 저장됩니다. 무료이며 광고가 있습니다.</p>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 무료로 받기</span></a></div>
+<div class="qr"><img src="a/qr.png" alt="QR" width="176" height="176" loading="lazy"><span data-t="qr">휴대전화 카메라로 찍으면 바로 열려요</span></div></div></section>
+</main>
+<footer><div class="wrap"><span>ClashX 클래쉬 엑스</span><a href="mailto:chitakanuu@gmail.com">chitakanuu@gmail.com</a><a href="https://sites.google.com/view/clashxprivacypolicy/home" data-t="pp">개인정보처리방침</a></div></footer>
 
 <script>
-// 언어
-const EN={badge:"Free to play on Google Play",sub:"Defend your village, grow it, and cross the four seasons",get:"GET IT ON",see:"Explore seasons",
-e1:"How to play",h1:"Defend. Gather. Grow.",l1:"Move with one hand — chop wood, grill meat, raise buildings, and hold back the monster hordes that come every night.",
-f1h:"Village defense",f1p:"Build towers and hire guards, then swing your own blade to hold the line.",
-f2h:"Gather & build",f2p:"Collect wood and meat, raise new buildings, and run your shop to earn coins.",
-f3h:"Weapons & skills",f3p:"Upgrade your weapons and sweep whole hordes away with flashy skills.",
-f4h:"A boss every chapter",f4p:"At the end of each season a giant boss waits, each with its own attacks.",
-e2:"Seasons",h2:"A journey through the seasons",l2:"Start in winter, then cross spring and summer — new lands and new monsters every season.",
-sw:"Winter",swd:"A snowy village where it all begins",ss:"Spring",ssd:"The snow melts and sprout monsters awaken",su:"Summer",sud:"Hot beaches and bosses from the sea",
-sa:"Autumn",sad:"A forest turned red",sd:"Deep Winter",sdd:"The last foe sleeps in the clock tower",soon:"Coming soon",
-cap:"Summer village · in-game screenshot",h3:"Step into the blizzard",contact:"Contact"};
-const KO={};document.querySelectorAll("[data-t]").forEach(e=>{KO[e.dataset.t]=e.textContent});
-function setLang(l){document.body.className=l;document.documentElement.lang=l;const D=l==="en"?EN:KO;
-  document.querySelectorAll("[data-t]").forEach(e=>{const v=D[e.dataset.t];if(v)e.textContent=v});
-  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
-  try{localStorage.setItem("cx_lang",l)}catch(_){}}
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-let L="ko";try{L=localStorage.getItem("cx_lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(_){L=(navigator.language||"").startsWith("ko")?"ko":"en"}
-setLang(L);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* 언어 */
+const T={
+en:{title:"ClashX: that game from the ads, made for real",h1:"That game from the ads.\nWe made it real.",sub:"Wipe out the horde in one swing, then farm your way to an even bigger weapon.",get:"Get it free on Google Play",get2:"Get it",snd:"Sound on",streak:"kill streak",tip:"Tap the monsters to smash them",arms:"Weapons",sword:"Sword",spear:"Spear",hammer:"Hammer",gun:"Gun",
+l1:"They swarm, you smash.",l1p:"Send a whole screen of monsters flying with spins and meteors, while crossbow towers and fences hold the village.",l2:"You farm.",l2p:"Wheat, apples, even tuna, stacked sky-high on your back.",l3:"You sell.",l3p:"Bake bread, serve the queue and rake in the gold. Hire staff and the shop runs itself.",l4:"You power up.",l4p:"Axe, sword, spear, hammer, gun. Every monster has a different weak spot, so swapping pays off.",
+sh:"From the first snow to the stopped clock tower",sp:"Every season brings new ground, new monsters and a new boss.",s1:"Winter",s1p:"Polar bears and wolves charge a village deep in snow.",s2:"Spring",s2p:"Sprout monsters wake as the snow melts. Blow them away in a storm of petals.",s3:"Summer",s3p:"Claws, from one end of the hot beach to the other.",s4:"Autumn",s4p:"Fight through a red forest full of whirling leaves.",s5:"Clock tower",s5p:"An overlord who changes with every season as the fight goes on.",
+nh:"Just opened",n1:"The apple orchard is open. Stack them sky-high!",n1p:"Knock apples down with a wooden mallet, pile them on your back, then bake and sell them. There is a new flower path, sheep pen and pumpkin patch east of your home, too.",n2:"Haul in a mountain of tuna from the sea",n3:"Challenge the overlord of the stopped clock tower",
+eh:"Your turn to smash",ep:"One-handed controls, with progress saved to Google Play Games. Free to play, with ads.",qr:"Point your phone camera here to open it",pp:"Privacy policy"},
+ja:{title:"ClashX：広告のあのゲーム、本当に作りました",h1:"広告のあのゲーム、\n本当に作りました",sub:"押し寄せる群れを一撃でなぎ払い、農場で稼いだ金貨でもっと強い武器を手に入れよう。",get:"Google Playで無料ダウンロード",get2:"入手",snd:"サウンドON",streak:"連続撃破",tip:"モンスターをタップして攻撃！",arms:"武器",sword:"剣",spear:"槍",hammer:"ハンマー",gun:"銃",
+l1:"群れをなぎ払い",l1p:"画面を埋め尽くすモンスターを、旋風とメテオでまとめて吹き飛ばそう。ボウガン塔と柵が村を一緒に守ります。",l2:"畑を耕し",l2p:"小麦もりんごもマグロも、背中に空まで積み上げて運びます。",l3:"売って稼ぎ",l3p:"かまどでパンを焼き、並んだお客さんに売って金貨を集めます。店員を雇えばお店は自動で回ります。",l4:"武器を育てる",l4p:"斧、剣、槍、ハンマー、銃。モンスターごとに弱点が違うので、持ち替えが楽しくなります。",
+sh:"冬から始まり、止まった時計塔へ",sp:"季節ごとに土地もモンスターもボスも変わります。",s1:"冬",s1p:"白クマとオオカミの群れが、雪の村に押し寄せます。",s2:"春",s2p:"雪がとけて芽のモンスターが目を覚まします。花吹雪でまとめて吹き飛ばそう。",s3:"夏",s3p:"暑いビーチをハサミが埋め尽くします。",s4:"秋",s4p:"落ち葉が舞う赤い森で戦います。",s5:"時計塔",s5p:"戦うほど四季に姿を変える大魔王が待っています。",
+nh:"新しくオープン",n1:"りんご園オープン！塔のように積み上げよう",n1p:"木づちでりんごを落として背中に積み上げ、焼いてお客さんに売りましょう。わが家の東側には花の道、羊の囲い、かぼちゃ畑もできました。",n2:"海でマグロを山積みに！",n3:"止まった時計塔の大魔王に挑め",
+eh:"次はあなたがなぎ払う番",ep:"片手で操作でき、進行状況はGoogle Play ゲームに保存されます。無料、広告あり。",qr:"スマホのカメラで読み取るとすぐ開きます",pp:"プライバシーポリシー"},
+"zh-Hant":{title:"ClashX：廣告裡的那款遊戲，真的做出來了",h1:"廣告裡的那款遊戲，\n真的做出來了",sub:"一擊掃光蜂擁而來的怪物，再靠農場賺金幣，換上更強的武器。",get:"在 Google Play 免費下載",get2:"下載",snd:"開啟聲音",streak:"連續擊殺",tip:"點擊怪物，打飛牠們",arms:"武器",sword:"劍",spear:"長槍",hammer:"鎚子",gun:"火槍",
+l1:"怪物來了就橫掃",l1p:"用旋風和隕石把滿畫面的怪物一次轟飛，弩箭塔和柵欄也會一起守護村莊。",l2:"下田耕作",l2p:"小麥、蘋果，連鮪魚都能在背上疊到天空。",l3:"賣掉賺錢",l3p:"用烤爐烤麵包，賣給排隊的客人賺金幣。雇用店員，店舖就會自動運轉。",l4:"把武器養大",l4p:"斧頭、劍、長槍、鎚子、火槍。每種怪物弱點不同，換著用更過癮。",
+sh:"從寒冬出發，直到停擺的鐘塔",sp:"每個季節都有新的土地、怪物和頭目。",s1:"冬",s1p:"白熊和狼群衝向白雪覆蓋的村莊。",s2:"春",s2p:"雪融之後，嫩芽怪物甦醒。用漫天花瓣一次吹飛牠們。",s3:"夏",s3p:"炎熱的沙灘擠滿了大螯。",s4:"秋",s4p:"在落葉紛飛的紅色森林裡戰鬥。",s5:"鐘塔",s5p:"越戰越會化為四季姿態的大魔王正等著你。",
+nh:"全新開放",n1:"蘋果園開張！把蘋果疊成高塔",n1p:"用木槌敲下蘋果，在背上一路疊高，烤好賣給客人。我家東邊也新增了花徑、羊圈和南瓜田。",n2:"出海捕鮪魚，疊成一座山",n3:"挑戰停擺鐘塔的大魔王",
+eh:"換你來橫掃了",ep:"單手就能操作，進度會儲存在 Google Play 遊戲。免費遊玩，含廣告。",qr:"用手機相機掃描即可開啟",pp:"隱私權政策"}};
+T.ko={title:document.title,arms:"무기"};$$("[data-t]").forEach(e=>T.ko[e.dataset.t]=e.textContent);
+let CRIT="치명타!";const CR={ko:"치명타!",en:"CRITICAL!",ja:"会心の一撃！","zh-Hant":"爆擊！"};
+function lang(l){if(!T[l])l="en";document.documentElement.lang=l;document.title=T[l].title;$$("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);$("[data-a]").setAttribute("aria-label",T[l].arms);$("#lang").value=l;CRIT=CR[l];critImg=null}
+let critImg=null;
+{let l;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("cx_lang")}catch(_){}
+if(!l){const n=(navigator.language||"ko").toLowerCase();l=n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":n.startsWith("zh")?"zh-Hant":"en"}lang(l)}
+$("#lang").onchange=e=>{lang(e.target.value);try{localStorage.setItem("cx_lang",e.target.value)}catch(_){}};
 
-// 나타나기
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+/* 머리줄 */
+new IntersectionObserver(e=>$("header").classList.toggle("on",!e[0].isIntersecting),{rootMargin:"-120px 0px 0px"}).observe($(".hero"));
 
-// 눈
-(()=>{const c=document.getElementById("snow");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-const x=c.getContext("2d");let W=0,H,F=[];const mob=matchMedia("(hover:none),(max-width:900px)").matches;const dpr=mob?1:Math.min(2,devicePixelRatio||1);
-function size(){const w=c.clientWidth;if(w===W)return;W=w;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  const n=Math.round(Math.min(mob?60:160,W*H/9000));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,s:Math.random()*.6+.3,d:Math.random()*Math.PI*2}))}
-size();addEventListener("resize",size);
-let run=true,odd=false;new IntersectionObserver(e=>run=e[0].isIntersecting).observe(c);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)run=false});
-(function f(){odd=!odd;if(run&&!(mob&&odd)){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";x.beginPath();
-  for(const p of F){p.d+=.01;p.y+=p.s+p.r*.15;p.x+=Math.sin(p.d)*.4;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,7)}
-  x.fill()}requestAnimationFrame(f)})();})();
+/* 소리: 처음은 늘 음소거. 단추로 켜면 전투음악과 타격음이 난다 */
+const SND=(()=>{const N=["sword_h","sword_k","spear_h","spear_k","hammer_h","hammer_k","gun_h","gun_k","thud","coin"],raw={},buf={};
+let ctx,sfx,mus,song,on=false,seen=true,idle=0;
+const b=$("#snd"),get=n=>raw[n]||(raw[n]=fetch("a/"+n+".mp3").then(r=>r.arrayBuffer()).catch(()=>null));
+const dec=async n=>{const a=await get(n);if(a&&!buf[n])try{buf[n]=await ctx.decodeAudioData(a.slice(0))}catch(_){}return buf[n]};
+addEventListener("load",()=>setTimeout(()=>N.forEach(n=>get("snd_"+n)),1200));
+const live=()=>on&&seen&&!document.hidden&&idle<60;
+function level(){if(!ctx)return;const t=ctx.currentTime;mus.gain.cancelScheduledValues(t);mus.gain.setTargetAtTime(live()?.2:0,t,.35)}
+function one(n,g,rate=1){const a=buf["snd_"+n];if(!a)return;const s=ctx.createBufferSource(),v=ctx.createGain();s.buffer=a;s.playbackRate.value=rate*(.95+Math.random()*.1);v.gain.value=g;s.connect(v).connect(sfx);s.start()}
+function play(w,n,k,user){if(!live()||!ctx||ctx.state!="running")return;const g=user?1:.4;
+  if(!n){one("thud",.22*g,1.3);return}
+  one(w+(k?"_k":"_h"),.62*g);if(n>2)one("thud",.5*g);if(k>2)one("coin",.28*g)}
+async function unlock(){if(!on)return;const first=!ctx;if(first){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C;const c=ctx.createDynamicsCompressor();c.connect(ctx.destination);sfx=ctx.createGain();mus=ctx.createGain();mus.gain.value=0;sfx.connect(c);mus.connect(c);}
+  if(ctx.state!="running")await ctx.resume();
+  if(first){await Promise.all(N.map(n=>dec("snd_"+n)));const m=await dec("battle");if(m&&!song){song=ctx.createBufferSource();song.buffer=m;song.loop=true;song.loopStart=.25;song.loopEnd=.25+42.666689;song.connect(mus);song.start(0,.5)}}level()}
+const show=()=>b.setAttribute("aria-pressed",on);show();
+b.onclick=()=>{on=!on;show();idle=0;on?unlock():level()};
+document.addEventListener("visibilitychange",()=>{if(ctx)document.hidden?ctx.suspend():ctx.resume().then(level)});
+return{hit(w,n,k,user){if(user){idle=0;level()}play(w,n,k,user)},see(v){seen=v;level()},tick(dt){const a=idle<60;idle+=dt;if(a&&idle>=60)level()},get ctx(){return ctx}}})();
+
+/* 전장 */
+(()=>{
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,cv=$("#c"),x=cv.getContext("2d");
+const im=n=>{const i=new Image;i.src="a/"+n+".webp";return i},ok=i=>i.complete&&i.naturalWidth;
+const F=im("field"),NUM=im("num"),M={bear:im("bear"),wolf:im("wolf"),crab:im("crab")},A={hammer:im("hammer")};
+const HP={bear:3,wolf:1,crab:2},SZ={bear:1.25,wolf:.95,crab:.95};
+const ARM={sword:{r:.17,n:3,v:[720,1440]},spear:{r:.11,n:4,v:[720,1440]},hammer:{r:.25,n:2,v:[720,1440]},gun:{r:.13,n:6,v:[130,260]}};
+let big=0,W,H,D,hz,mob=[],num=[],fx=[],bit=[],shake=0,arm="hammer",spin=0,lunge=0,kills=0,lastHit=-9,lastUser=-99,now=0,spawn=0;
+const R=(a,b)=>a+Math.random()*(b-a);
+function size(){D=Math.min(devicePixelRatio||1,W>900?1.5:2);const b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*D;cv.height=H*D;hz=W<=640?Math.max(H*.47,330):H*.56}
+const pos=m=>{const p=m.p,y=hz+(H*1.05-hz)*Math.pow(p,1.4),s=(.10+.90*Math.pow(p,1.25))*Math.min(H*.5,W*.86)*SZ[m.k];return{x:W/2+m.x*W*(.34+.42*p),y,s}};
+function add(p){const r=Math.random(),k=r<.3?"bear":r<.72?"wolf":"crab";mob.push({k,x:R(-1,1),p:p??.02,v:R(.09,.14)*(k=="wolf"?1.35:1),hp:HP[k],f:R(0,4),kx:0,flash:0})}
+function digit(n,X,Y,h,crit,z){const cw=NUM.naturalWidth/10,ch=NUM.naturalHeight/2,w=h*cw/ch,t=String(n),st=w*.55;let a=X-st*(t.length-1)/2;for(const c of t){x.drawImage(NUM,c*cw,crit?ch:0,cw,ch,a-w*z/2,Y-h*z/2,w*z,h*z);a+=st}}
+function hurt(m,q){const a=ARM[arm],u=Math.max(26,Math.min(W,H)*.062);
+  for(let i=0;i<a.n;i++){const c=i==a.n-1&&Math.random()<.6&&!num.some(o=>o.c&&o.t<.6&&Math.abs(o.x-q.x)<u*5);if(big>4&&!c&&i>0)continue;num.push({v:c?a.v[1]:a.v[0],c,x:q.x+R(-8,8),y:Math.max(q.y-q.s*.5,hz+u*(a.n+1.2))-i*u*.72,h:c?u*1.75:u*1.12,t:-i*.055})}
+  m.hp-=arm=="gun"?2:arm=="hammer"?3:2;m.flash=1;m.p=Math.max(.02,m.p-.05);
+  if(m.hp<=0){m.dead=1;m.vx=R(-1,1)*W*.9+(q.x-W/2)*.9;m.vy=-H*R(.55,1.05);m.X=q.x;m.Y=q.y;m.S=q.s;m.a=0;m.va=R(-9,9);kills++;for(let i=0;i<5;i++)bit.push({x:q.x,y:q.y-q.s*.4,vx:R(-1,1)*W*.35,vy:-R(.3,.9)*H,r:R(4,9),c:"#ffc93c",t:0})}}
+function hit(X,Y,user){const a=ARM[arm],rad=a.r*Math.max(W*.62,H*.72);let n=0;big=0;const k0=kills;
+  for(const m of[...mob].reverse()){if(m.dead||n>5)continue;const q=pos(m),dx=(q.x-X)/(arm=="spear"?.55:1),dy=(q.y-q.s*.42-Y)*(arm=="spear"?.5:1);if(Math.hypot(dx,dy)<rad+q.s*.3){n++;big=n;hurt(m,q)}}
+  fx.push({x:X,y:Y,r:rad,t:0,w:arm,a:R(-.5,.2)});for(let i=0;i<14;i++)bit.push({x:X,y:Y,vx:R(-1,1)*W*.5,vy:-R(.1,1)*H*.8,r:R(2,7),c:Math.random()<.5?"#fff":"#ffd76a",t:0});
+  SND.hit(arm,n,kills-k0,user);shake=Math.min(1,shake+(user?.7:.35));lunge=1;if(n){lastHit=now;const k=$("#kills");k.firstElementChild.textContent=kills;k.classList.toggle("on",kills>1)}}
+function critLabel(){const c=document.createElement("canvas"),g=c.getContext("2d");c.width=420;c.height=110;g.font=`64px ${getComputedStyle(document.documentElement).getPropertyValue("--disp")}`;g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=16;g.strokeStyle="#4a1c08";g.strokeText(CRIT,210,55);g.fillStyle="#ffe07a";g.fillText(CRIT,210,55);return c}
+function draw(dt){
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const sx=still?0:R(-1,1)*shake*14,sy=still?0:R(-1,1)*shake*14;x.translate(sx,sy);
+  // 햇살
+  x.save();x.globalAlpha=.16;x.fillStyle="#fff3c4";x.beginPath();for(let i=0;i<14;i++){const a=i/14*6.283+now*.03;x.moveTo(W/2,hz);x.arc(W/2,hz,W+H,a,a+.2)}x.fill();x.restore();
+  if(ok(F)){const s=Math.max((W+40)/1920,(H-hz+30)/(980*.71)),w=1920*s,h=980*s;x.drawImage(F,W/2-w/2,hz-h*.29,w,h)}
+  mob.sort((a,b)=>a.p-b.p);
+  for(const m of mob){const I=M[m.k];if(!ok(I))continue;
+    if(!m.dead){const q=pos(m);x.fillStyle="rgba(59,42,143,.28)";x.beginPath();x.ellipse(q.x,q.y,q.s*.34,q.s*.09,0,0,7);x.fill();
+      const f=m.flash>.3?4:Math.floor(m.f)%4,b=still?0:Math.abs(Math.sin(m.f*1.57))*q.s*.06;x.drawImage(I,f*300,0,300,300,q.x-q.s/2,q.y-q.s*.97-b,q.s,q.s)}
+    else{x.save();x.translate(m.X,m.Y-m.S/2);x.rotate(m.a);x.drawImage(I,1200,0,300,300,-m.S/2,-m.S/2,m.S,m.S);x.restore()}}
+  for(const f of fx){const t=f.t/.36,e=1-(1-t)*(1-t);x.save();x.translate(f.x,f.y);x.globalAlpha=1-t;
+    const g=x.createRadialGradient(0,0,0,0,0,f.r*(.7+.6*e));g.addColorStop(0,"rgba(255,255,240,.95)");g.addColorStop(.35,"rgba(255,214,90,.75)");g.addColorStop(1,"rgba(255,140,40,0)");x.fillStyle=g;x.beginPath();x.arc(0,0,f.r*1.3,0,7);x.fill();
+    x.strokeStyle="#fff";x.lineCap="round";
+    if(f.w=="sword"){x.rotate(f.a);x.lineWidth=f.r*.22*(1-t);x.beginPath();x.arc(0,f.r*.4,f.r*1.15,-2.9+e*.6,-2.9+e*2.7);x.stroke()}
+    else if(f.w=="spear"){x.lineWidth=f.r*.3*(1-t);x.beginPath();x.moveTo(W*.4*(1-e),H*.4*(1-e));x.lineTo(-W*.12*e,-H*.2*e);x.stroke()}
+    else if(f.w=="hammer"){x.lineWidth=f.r*.16*(1-t);x.beginPath();x.ellipse(0,f.r*.2,f.r*1.5*e,f.r*.5*e,0,0,7);x.stroke()}
+    else{x.lineWidth=5;for(let i=0;i<9;i++){const a=i*.7+f.a;x.beginPath();x.moveTo(Math.cos(a)*f.r*e*.5,Math.sin(a)*f.r*e*.5);x.lineTo(Math.cos(a)*f.r*e*1.1,Math.sin(a)*f.r*e*1.1);x.stroke()}}
+    x.restore()}
+  for(const b of bit){x.globalAlpha=Math.max(0,1-b.t/.9);x.fillStyle=b.c;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()}x.globalAlpha=1;
+  // 주인공
+  const I=A[arm];if(I&&ok(I)){const cw=I.naturalWidth/6,ch=I.naturalHeight/4,sm=W<=640,h=(sm?H*.50:Math.min(H*.86,760)),w=h*cw/ch,cx=sm?W-w*.36:Math.min(W-w*.42,W/2+Math.min(W*.27,400)),fi=((Math.round(spin)%24)+24)%24,by=sm?H-62:H*.985+(h*.115),k=1+lunge*.05;
+    const hh=h*k;x.fillStyle="rgba(59,42,143,.35)";x.beginPath();x.ellipse(cx,by-hh*.245,h*.2,h*.035,0,0,7);x.fill();x.drawImage(I,(fi%6)*cw,(fi/6|0)*ch,cw,ch,cx-w*k/2-lunge*14,by-hh,w*k,hh)}
+  for(const n of num){if(n.t<0)continue;const t=n.t/.95;x.globalAlpha=t<.7?1:1-(t-.7)/.3;const z=n.t<.06?.3+n.t/.06*1.6:n.t<.17?1.9-(n.t-.06)/.11*.9:1,y=n.y-(1-Math.pow(1-Math.min(1,t/.45),3))*n.h*.7;if(ok(NUM))digit(n.v,n.x,y,n.h,n.c,z);
+    if(n.c&&n.t>.08){critImg=critImg||critLabel();const w=n.h*2.5;x.drawImage(critImg,n.x-w/2,y-n.h*1.02,w,w*110/420)}}x.globalAlpha=1}
+function step(dt){now+=dt;SND.tick(dt);
+  for(const m of mob){if(m.dead){m.X+=m.vx*dt;m.Y+=m.vy*dt;m.vy+=H*2.6*dt;m.a+=m.va*dt}else{m.p+=m.v*dt*(.35+m.p);m.f+=dt*9*(.7+m.v*4);m.flash=Math.max(0,m.flash-dt*4)}}
+  mob=mob.filter(m=>m.dead?m.Y<H*1.6:m.p<1.02);
+  spawn-=dt;if(spawn<0&&mob.length<(W<640?26:44)){add();spawn=R(.05,.16)}
+  for(const l of[num,fx,bit])for(const o of l)o.t+=dt;for(const b of bit){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=H*2.2*dt}
+  num=num.filter(n=>n.t<.95).slice(-60);fx=fx.filter(f=>f.t<.36);bit=bit.filter(b=>b.t<.9).slice(-160);
+  shake=Math.max(0,shake-dt*5);lunge=Math.max(0,lunge-dt*7);if(spin>0)spin=Math.max(0,spin-dt*34);
+  // 가만히 있으면 스스로 싸운다
+  if(now-lastUser>2.4&&now-lastHit>.7){const c=mob.filter(m=>!m.dead&&m.p>.72);if(c.length){c.sort((a,b)=>b.p-a.p);const m=c[Math.random()*Math.min(4,c.length)|0],q=pos(m);hit(q.x,q.y-q.s*.4)}}}
+let last=0,vis=true,raf=0;
+function loop(t){raf=0;const dt=Math.min(.04,(t-last)/1000||0);last=t;step(dt);draw();if(vis&&!document.hidden)raf=requestAnimationFrame(loop)}
+const go=()=>{if(!raf&&!still){last=performance.now();raf=requestAnimationFrame(loop)}};
+size();addEventListener("resize",()=>{size();if(still)draw()});for(let i=0;i<(innerWidth<640?24:40);i++)add(Math.random()*.9);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;SND.see(vis);vis&&go()}).observe(cv);document.addEventListener("visibilitychange",go);
+cv.addEventListener("pointerdown",e=>{const b=cv.getBoundingClientRect();lastUser=now;$("#tip").classList.add("off");hit(e.clientX-b.left,e.clientY-b.top,1);if(still){const i=setInterval(()=>{step(.03);lastUser=now;draw();if(!num.length)clearInterval(i)},30)}});
+$$(".arms button").forEach(b=>b.onclick=()=>{const w=b.dataset.w;$$(".arms button").forEach(o=>o.setAttribute("aria-pressed",o==b));const use=()=>{arm=w;spin=still?0:24;lastUser=now-1.2;if(still)draw()};if(!A[w]){A[w]=im(w);A[w].onload=use}else use()});
+for(const i of[F,NUM,...Object.values(M),A.hammer])i.addEventListener("load",()=>still&&draw());
+setTimeout(()=>["sword","spear","gun"].forEach(w=>A[w]=A[w]||im(w)),2500);
+})();
+
+/* 게임 한 바퀴 */
+(()=>{const v=$("#v"),L=$$(".line"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let seen=false;
+const show=(i,play)=>{const b=L[i];L.forEach(o=>o.setAttribute("aria-expanded",o==b));const e=/fight|grow/.test(b.dataset.v)&&document.documentElement.lang!="ko"?"_en":"";v.poster=`a/${b.dataset.v}${e}.jpg`;v.src=`a/${b.dataset.v}${e}.mp4`;if(play)v.play().catch(()=>{})};
+L.forEach((b,i)=>b.onclick=()=>show(i,1));
+v.onended=()=>show((L.findIndex(b=>b.getAttribute("aria-expanded")=="true")+1)%4,1);
+if(calm)v.controls=true;
+new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!seen){seen=true;show(0,!calm)}else if(!calm)v.play().catch(()=>{})}else v.pause()},{threshold:.25}).observe(v)})();
+
+/* 계절 */
+$$("#strip button").forEach(b=>{const f=()=>$$("#strip button").forEach(o=>o.setAttribute("aria-expanded",o==b));b.onclick=f;b.onpointerenter=e=>e.pointerType=="mouse"&&innerWidth>900&&f()});
 </script>
 </body>
 </html>

@@ -119,10 +119,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer 
 }
 @media (max-width:640px){
 header{padding:8px 14px;gap:8px}#snd{padding:0 8px}#snd span{display:none}header img{height:38px}
-.say{top:72px}.say h1{font-size:clamp(40px,12.4vw,58px)}:lang(en) .say h1{font-size:8.6vw}:lang(ja) .say h1{font-size:9.2vw}:lang(zh-Hant) .say h1{font-size:9.8vw}.say p{margin-top:8px;font-size:16px}.say .get{margin-top:14px;padding:13px 20px;font-size:18px}
+.say{top:72px}.say h1{font-size:clamp(40px,12.4vw,58px)}:lang(en) .say h1{font-size:8.6vw}:lang(ja) .say h1{font-size:9.2vw}:lang(zh-Hant) .say h1{font-size:9.8vw}.say p{margin-top:8px;font-size:16px}.say .get{margin-top:14px;padding:13px 20px;font-size:18px}section .get{padding:15px 20px;font-size:18px}
 .arms{left:14px;right:14px;bottom:16px;gap:8px}.arms button{flex:1;min-width:0;padding:8px 4px;font-size:17px}
 .tip{bottom:86px;left:16px;font-size:17px}.kills{top:auto;bottom:118px;left:16px;right:auto;text-align:left}
 }
+@media (max-width:350px){.say .get,section .get{font-size:16.5px;padding-left:16px;padding-right:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -137,7 +138,7 @@ header{padding:8px 14px;gap:8px}#snd{padding:0 8px}#snd span{display:none}header
 <canvas id="c" aria-hidden="true"></canvas>
 <div class="say"><h1 data-t="h1">광고 속 그 게임,
 진짜로 만들었다</h1><p data-t="sub">몰려오는 떼를 한 방에 쓸어버리고, 농사지어 번 금화로 더 센 무기를 드세요.</p>
-<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 무료로 받기</span></a></div>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 다운로드하기</span></a></div>
 <div class="kills" id="kills" aria-hidden="true"><b>0</b><span data-t="streak">연속 처치</span></div>
 <p class="tip" id="tip" data-t="tip">몬스터를 눌러 때려 보세요</p>
 <div class="arms" role="group" aria-label="무기" data-a="arms">
@@ -170,7 +171,7 @@ header{padding:8px 14px;gap:8px}#snd{padding:0 8px}#snd span{display:none}header
 </div></div></section>
 
 <section class="end"><div class="wrap"><div><h2 data-t="eh">이제 직접 쓸어버릴 차례</h2><p data-t="ep">한 손이면 충분합니다. 기록은 Google Play 게임즈에 남으니 언제든 이어서 싸우세요.</p>
-<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 무료로 받기</span></a></div>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.clashx.winter.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19a1 1 0 0 0 1.5.9l16-9.5a1 1 0 0 0 0-1.8l-16-9.5A1 1 0 0 0 5 2.5z"/></svg><span data-t="get">Google Play에서 다운로드하기</span></a></div>
 <div class="qr"><img src="a/qr.png" alt="QR" width="176" height="176" loading="lazy"><span data-t="qr">휴대전화 카메라로 찍으면 바로 열려요</span></div></div></section>
 </main>
 <footer><div class="wrap"><span>ClashX 클래쉬 엑스</span><a href="mailto:chitakanuu@gmail.com">chitakanuu@gmail.com</a><a href="privacy-ko.html" data-t="pp">개인정보처리방침</a></div></footer>
@@ -179,17 +180,17 @@ header{padding:8px 14px;gap:8px}#snd{padding:0 8px}#snd span{display:none}header
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* 언어 */
 const T={
-en:{title:"ClashX: that game from the ads, made for real",h1:"That game from the ads.\nWe made it real.",sub:"Wipe out the horde in one swing, then farm your way to an even bigger weapon.",get:"Get it free on Google Play",get2:"Get it",snd:"Sound on",streak:"kill streak",tip:"Tap the monsters to smash them",arms:"Weapons",sword:"Sword",spear:"Spear",hammer:"Hammer",gun:"Gun",
+en:{title:"ClashX: that game from the ads, made for real",h1:"That game from the ads.\nWe made it real.",sub:"Wipe out the horde in one swing, then farm your way to an even bigger weapon.",get:"Download on Google Play",get2:"Get it",snd:"Sound on",streak:"kill streak",tip:"Tap the monsters to smash them",arms:"Weapons",sword:"Sword",spear:"Spear",hammer:"Hammer",gun:"Gun",
 l1:"They swarm, you smash.",l1p:"Send a whole screen of monsters flying with spins and meteors, while crossbow towers and fences hold the village.",l2:"You farm.",l2p:"Wheat, apples, even tuna, stacked sky-high on your back.",l3:"You sell.",l3p:"Bake bread, serve the queue and rake in the gold. Hire staff and the shop runs itself.",l4:"You power up.",l4p:"Axe, sword, spear, hammer, gun. Every monster has a different weak spot, so swapping pays off.",
 sh:"From the first snow to the stopped clock tower",sp:"Every season brings new ground, new monsters and a new boss.",s1:"Winter",s1p:"Polar bears and wolves charge a village deep in snow.",s2:"Spring",s2p:"Sprout monsters wake as the snow melts. Blow them away in a storm of petals.",s3:"Summer",s3p:"Claws, from one end of the hot beach to the other.",s4:"Autumn",s4p:"Fight through a red forest full of whirling leaves.",s5:"Clock tower",s5p:"An overlord who changes with every season as the fight goes on.",
 nh:"Just opened",n1:"The apple orchard is open. Stack them sky-high!",n1p:"Knock apples down with a wooden mallet, pile them on your back, then bake and sell them. There is a new flower path, sheep pen and pumpkin patch east of your home, too.",n2:"Haul in a mountain of tuna from the sea",n3:"Challenge the overlord of the stopped clock tower",
 eh:"Your turn to smash",ep:"One hand is all you need. Your progress stays in Google Play Games, so jump back in anytime.",qr:"Point your phone camera here to open it",pp:"Privacy policy"},
-ja:{title:"ClashX：広告のあのゲーム、本当に作りました",h1:"広告のあのゲーム、\n本当に作りました",sub:"押し寄せる群れを一撃でなぎ払い、農場で稼いだ金貨でもっと強い武器を手に入れよう。",get:"Google Playで無料ダウンロード",get2:"入手",snd:"サウンドON",streak:"連続撃破",tip:"モンスターをタップして攻撃！",arms:"武器",sword:"剣",spear:"槍",hammer:"ハンマー",gun:"銃",
+ja:{title:"ClashX：広告のあのゲーム、本当に作りました",h1:"広告のあのゲーム、\n本当に作りました",sub:"押し寄せる群れを一撃でなぎ払い、農場で稼いだ金貨でもっと強い武器を手に入れよう。",get:"Google Playでダウンロード",get2:"入手",snd:"サウンドON",streak:"連続撃破",tip:"モンスターをタップして攻撃！",arms:"武器",sword:"剣",spear:"槍",hammer:"ハンマー",gun:"銃",
 l1:"群れをなぎ払い",l1p:"画面を埋め尽くすモンスターを、旋風とメテオでまとめて吹き飛ばそう。ボウガン塔と柵が村を一緒に守ります。",l2:"畑を耕し",l2p:"小麦もりんごもマグロも、背中に空まで積み上げて運びます。",l3:"売って稼ぎ",l3p:"かまどでパンを焼き、並んだお客さんに売って金貨を集めます。店員を雇えばお店は自動で回ります。",l4:"武器を育てる",l4p:"斧、剣、槍、ハンマー、銃。モンスターごとに弱点が違うので、持ち替えが楽しくなります。",
 sh:"冬から始まり、止まった時計塔へ",sp:"季節ごとに土地もモンスターもボスも変わります。",s1:"冬",s1p:"白クマとオオカミの群れが、雪の村に押し寄せます。",s2:"春",s2p:"雪がとけて芽のモンスターが目を覚まします。花吹雪でまとめて吹き飛ばそう。",s3:"夏",s3p:"暑いビーチをハサミが埋め尽くします。",s4:"秋",s4p:"落ち葉が舞う赤い森で戦います。",s5:"時計塔",s5p:"戦うほど四季に姿を変える大魔王が待っています。",
 nh:"新しくオープン",n1:"りんご園オープン！塔のように積み上げよう",n1p:"木づちでりんごを落として背中に積み上げ、焼いてお客さんに売りましょう。わが家の東側には花の道、羊の囲い、かぼちゃ畑もできました。",n2:"海でマグロを山積みに！",n3:"止まった時計塔の大魔王に挑め",
 eh:"次はあなたがなぎ払う番",ep:"片手だけで遊べます。記録はGoogle Play ゲームに残るので、いつでも続きから戦えます。",qr:"スマホのカメラで読み取るとすぐ開きます",pp:"プライバシーポリシー"},
-"zh-Hant":{title:"ClashX：廣告裡的那款遊戲，真的做出來了",h1:"廣告裡的那款遊戲，\n真的做出來了",sub:"一擊掃光蜂擁而來的怪物，再靠農場賺金幣，換上更強的武器。",get:"在 Google Play 免費下載",get2:"下載",snd:"開啟聲音",streak:"連續擊殺",tip:"點擊怪物，打飛牠們",arms:"武器",sword:"劍",spear:"長槍",hammer:"鎚子",gun:"火槍",
+"zh-Hant":{title:"ClashX：廣告裡的那款遊戲，真的做出來了",h1:"廣告裡的那款遊戲，\n真的做出來了",sub:"一擊掃光蜂擁而來的怪物，再靠農場賺金幣，換上更強的武器。",get:"在 Google Play 下載",get2:"下載",snd:"開啟聲音",streak:"連續擊殺",tip:"點擊怪物，打飛牠們",arms:"武器",sword:"劍",spear:"長槍",hammer:"鎚子",gun:"火槍",
 l1:"怪物來了就橫掃",l1p:"用旋風和隕石把滿畫面的怪物一次轟飛，弩箭塔和柵欄也會一起守護村莊。",l2:"下田耕作",l2p:"小麥、蘋果，連鮪魚都能在背上疊到天空。",l3:"賣掉賺錢",l3p:"用烤爐烤麵包，賣給排隊的客人賺金幣。雇用店員，店舖就會自動運轉。",l4:"把武器養大",l4p:"斧頭、劍、長槍、鎚子、火槍。每種怪物弱點不同，換著用更過癮。",
 sh:"從寒冬出發，直到停擺的鐘塔",sp:"每個季節都有新的土地、怪物和頭目。",s1:"冬",s1p:"白熊和狼群衝向白雪覆蓋的村莊。",s2:"春",s2p:"雪融之後，嫩芽怪物甦醒。用漫天花瓣一次吹飛牠們。",s3:"夏",s3p:"炎熱的沙灘擠滿了大螯。",s4:"秋",s4p:"在落葉紛飛的紅色森林裡戰鬥。",s5:"鐘塔",s5p:"越戰越會化為四季姿態的大魔王正等著你。",
 nh:"全新開放",n1:"蘋果園開張！把蘋果疊成高塔",n1p:"用木槌敲下蘋果，在背上一路疊高，烤好賣給客人。我家東邊也新增了花徑、羊圈和南瓜田。",n2:"出海捕鮪魚，疊成一座山",n3:"挑戰停擺鐘塔的大魔王",
